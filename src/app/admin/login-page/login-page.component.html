@@ -1,35 +1,55 @@
-<form class='card' [formGroup]="form" (ngSubmit)="submit()">
-    <h2>login to administrator panel</h2>
-    <div [ngClass]="{'invalid': form.get('email')?.touched && form.get('email')?.invalid}" class="form-control">
-        <label for="email">email</label>
-        <input type="email" id="email" formControlName="email">
-        <div *ngIf="form.get('email')?.touched && form.get('email')?.invalid" class="validation">
-            <small *ngIf="form.get('email')?.errors?.['required']">
-                you need input email
-            </small>
-            <small *ngIf="form.get('email')?.errors?.['email']">
-                you need correct email format
-            </small>
-        </div>
+<form class="card" [formGroup]="form" (ngSubmit)="submit()">
+  <h2>login to administrator panel</h2>
+  <div
+    [ngClass]="{
+      invalid: form.get('email')?.touched && form.get('email')?.invalid,
+    }"
+    class="form-control"
+  >
+    <label for="email">email</label>
+    <input type="email" id="email" formControlName="email" />
+    <div
+      *ngIf="form.get('email')?.touched && form.get('email')?.invalid"
+      class="validation"
+    >
+      <small *ngIf="form.get('email')?.errors?.['required']">
+        you need input email
+      </small>
+      <small *ngIf="form.get('email')?.errors?.['email']">
+        you need correct email format
+      </small>
     </div>
+  </div>
 
-    <div [ngClass]="{'invalid': form.get('password')?.touched && form.get('password')?.invalid}" class="form-control">
-        <label for="password">password</label>
-        <input type="password" id="password" formControlName="password">
-        <div *ngIf="form.get('password')?.touched && form.get('password')?.invalid" class="validation">
-            <small *ngIf="form.get('password')?.errors?.['required']">
-                error password...
-            </small>
-            <small *ngIf="form.get('password')?.errors?.['minlength']">
-                password must be at least
-                {{form.get('password')?.errors?.['minlength']?.requiredLength}}
-                characters,
-                now
-                {{form.get('password')?.errors?.['minlength']?.actualLength}}
-            </small>
-        </div>
+  <div
+    [ngClass]="{
+      invalid: form.get('password')?.touched && form.get('password')?.invalid,
+    }"
+    class="form-control"
+  >
+    <label for="password">password</label>
+    <input type="password" id="password" formControlName="password" />
+    <div
+      *ngIf="form.get('password')?.touched && form.get('password')?.invalid"
+      class="validation"
+    >
+      <small *ngIf="form.get('password')?.errors?.['required']">
+        error password...
+      </small>
+      <small *ngIf="form.get('password')?.errors?.['minlength']">
+        password must be at least
+        {{ form.get('password')?.errors?.['minlength']?.requiredLength }}
+        characters, now
+        {{ form.get('password')?.errors?.['minlength']?.actualLength }}
+      </small>
     </div>
+  </div>
 
-    <button type="submit" class="btn btn-primary" [disabled]="form.invalid">login</button>
-
+  <button
+    type="submit"
+    class="btn btn-primary"
+    [disabled]="form.invalid || submitted"
+  >
+    login
+  </button>
 </form>
