@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core'
 import { HttpClient } from '@angular/common/http'
 import { Observable, tap } from 'rxjs'
-import { User } from 'src/app/shared/interfaces'
-import { environment } from 'src/environments/environment.development'
-import { FbAuthResponse } from 'src/environments/interface'
+import { User } from '../../../shared/interfaces'
+import { environment } from '../../../../environments/environment.development'
+import { FbAuthResponse } from '../../../../environments/interface'
 
 @Injectable()
 export class AuthService {
