@@ -1,9 +1,9 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes, PreloadAllModules } from '@angular/router';
+import { NgModule } from '@angular/core'
+import { RouterModule, Routes, PreloadAllModules } from '@angular/router'
 
-import { MainLayoutComponent } from './shared/components/main-layout/main-layout.component';
-import { HomePageComponent } from './home-page/home-page.component';
-import { PostPageComponent } from './post-page/post-page.component';
+import { MainLayoutComponent } from './shared/components/main-layout/main-layout.component'
+import { HomePageComponent } from './home-page/home-page.component'
+import { PostPageComponent } from './post-page/post-page.component'
 
 /**
  * Application route configuration.
@@ -26,8 +26,8 @@ const routes: Routes = [
        * Blog post details route.
        * The id parameter is used to load and display a single post.
        */
-      { path: 'post/:id', component: PostPageComponent }
-    ]
+      { path: 'post/:id', component: PostPageComponent },
+    ],
   },
   {
     /**
@@ -35,12 +35,15 @@ const routes: Routes = [
      * Loaded only when the user navigates to /admin.
      */
     path: 'admin',
-    loadChildren: () => import('./admin/admin.module').then(m => m.AdminModule)
-  }
-];
+    loadChildren: () =>
+      import('./admin/admin.module').then((m) => m.AdminModule),
+  },
+]
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes, { preloadingStrategy: PreloadAllModules })],
-  exports: [RouterModule]
+  imports: [
+    RouterModule.forRoot(routes, { preloadingStrategy: PreloadAllModules }),
+  ],
+  exports: [RouterModule],
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {}
