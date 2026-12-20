@@ -10,7 +10,7 @@ import { AuthService } from '@app/admin/shared/services/auth.service'
 export class AdminLayoutComponent {
   constructor(
     private router: Router,
-    private auth: AuthService,
+    public auth: AuthService,
   ) {}
 
   ngOnInit() {}
