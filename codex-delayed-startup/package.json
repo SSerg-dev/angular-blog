@@ -1,0 +1,38 @@
+{
+  "name": "codex-delayed-startup",
+  "displayName": "Codex Delayed Startup",
+  "description": "Opens the Codex sidebar after a configurable startup delay.",
+  "version": "0.1.0",
+  "publisher": "local-tools",
+  "license": "MIT",
+  "engines": { "vscode": "^1.96.2" },
+  "categories": ["Other"],
+  "extensionKind": ["ui"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./extension.js",
+  "scripts": {
+    "test": "node --test",
+    "package": "python scripts/package_vsix.py"
+  },
+  "contributes": {
+    "configuration": {
+      "title": "Codex Delayed Startup",
+      "properties": {
+        "codexDelayedStartup.enabled": {
+          "type": "boolean",
+          "default": true,
+          "scope": "window",
+          "description": "Schedule one Codex sidebar opening per extension host session. Reload after changing. Disabling before execution also cancels the opening."
+        },
+        "codexDelayedStartup.delayMs": {
+          "type": "integer",
+          "default": 30000,
+          "minimum": 0,
+          "maximum": 2147483647,
+          "scope": "window",
+          "description": "Delay in milliseconds from startup activation. Reload after changing."
+        }
+      }
+    }
+  }
+}
