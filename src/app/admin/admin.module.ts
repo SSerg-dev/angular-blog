@@ -9,6 +9,7 @@ import { CreatePageComponent } from './create-page/create-page.component'
 import { EditPageComponent } from './edit-page/edit-page.component'
 import { FormsModule, ReactiveFormsModule } from '@angular/forms'
 import { AuthService } from './shared/services/auth.service'
+import { authGuard } from './shared/services/auth.guard'
 import { SharedModule } from '../shared/shared.module'
 
 @NgModule({
@@ -41,14 +42,17 @@ import { SharedModule } from '../shared/shared.module'
           {
             path: 'dashboard',
             component: DashboardPageComponent,
+            canActivate: [authGuard],
           },
           {
             path: 'create',
             component: CreatePageComponent,
+            canActivate: [authGuard],
           },
           {
             path: 'post/:id/edit',
             component: EditPageComponent,
+            canActivate: [authGuard],
           },
         ],
       },
