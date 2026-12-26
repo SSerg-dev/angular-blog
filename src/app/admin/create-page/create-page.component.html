@@ -1,1 +1,65 @@
-<p>create-page works!</p>
+<form class="card" [formGroup]="form" (ngSubmit)="submit()">
+  <h2>Create new post</h2>
+
+  <div
+    [ngClass]="{
+      invalid: form.get('title')?.touched && form.get('title')?.invalid,
+    }"
+    class="form-control"
+  >
+    <label for="title">Post name</label>
+    <input type="text" id="title" formControlName="title" />
+    <div
+      *ngIf="form.get('title')?.touched && form.get('title')?.invalid"
+      class="validation"
+    >
+      <small *ngIf="form.get('title')?.errors?.['required']">
+        You need to input title
+      </small>
+    </div>
+  </div>
+
+  <div
+    [ngClass]="{
+      invalid: form.get('content')?.touched && form.get('content')?.invalid,
+    }"
+    class="form-control"
+  >
+    <label for="content">Content</label>
+    <textarea id="content" formControlName="content" rows="6"></textarea>
+    <div
+      *ngIf="form.get('content')?.touched && form.get('content')?.invalid"
+      class="validation"
+    >
+      <small *ngIf="form.get('content')?.errors?.['required']">
+        you need input content
+      </small>
+    </div>
+  </div>
+
+  <div
+    [ngClass]="{
+      invalid: form.get('author')?.touched && form.get('author')?.invalid,
+    }"
+    class="form-control"
+  >
+    <label for="author">Author</label>
+    <input type="text" id="author" formControlName="author" />
+    <div
+      *ngIf="form.get('author')?.touched && form.get('author')?.invalid"
+      class="validation"
+    >
+      <small *ngIf="form.get('author')?.errors?.['required']">
+        You need to input author
+      </small>
+    </div>
+  </div>
+
+  <button
+    type="submit"
+    class="btn btn-block btn-dark"
+    [disabled]="form.invalid"
+  >
+    Create post
+  </button>
+</form>
